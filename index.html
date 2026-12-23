@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PQC Brief — Find the RSA you forgot about</title>
+  <meta name="description" content="A local-first post-quantum readiness scanner for source code and dependency manifests. Get line-level evidence and a prioritized migration brief.">
+  <meta name="theme-color" content="#13221c">
+  <meta property="og:title" content="PQC Brief — Find the RSA you forgot about">
+  <meta property="og:description" content="Scan one codebase for RSA, ECC and legacy crypto indicators. Evidence-backed. Local-first.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://humoge7502.github.io/pqc-readiness-brief/">
+  <link rel="canonical" href="https://humoge7502.github.io/pqc-readiness-brief/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "PQC Readiness Brief",
+    "serviceType": "Post-quantum cryptographic readiness review",
+    "description": "A fixed-scope source and dependency scan with a prioritized, evidence-backed migration brief.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "price": "1500",
+      "description": "One codebase. A written readiness brief and a 30-minute review call."
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#scanner">Skip to scanner</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="PQC Brief home">
+      <span class="brand-mark" aria-hidden="true">Q/</span>
+      <span class="brand-name">PQC BRIEF</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#scanner">Scanner</a>
+      <a href="#deliverable">Deliverable</a>
+      <a href="#pilot">Pilot</a>
+      <a href="sample-report.html">Sample</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Post-quantum readiness / field scan 001</p>
+        <h1 id="hero-title">Find the RSA<br>you <em>forgot</em><br>about.</h1>
+        <p class="lede">A local-first inventory of the cryptography in your codebase—with the files, lines, and priorities your migration plan needs. No repository upload required.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scanner">Scan a repository <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-text" href="sample-report.html">Read the sample brief <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="hero-aside" aria-label="What this scanner looks for">
+        <p class="mono-label">WHAT IT LOOKS FOR</p>
+        <ul class="signal-list">
+          <li><span class="signal-code">PQ-001</span><span>RSA key generation &amp; use</span></li>
+          <li><span class="signal-code">PQ-002</span><span>Elliptic-curve configuration</span></li>
+          <li><span class="signal-code">PQ-003</span><span>Classical key exchange</span></li>
+          <li><span class="signal-code">PQ-004</span><span>Legacy hashes</span></li>
+          <li><span class="signal-code">PQ-005</span><span>Old TLS configuration</span></li>
+        </ul>
+        <p class="aside-note">Heuristic pattern matching. Every finding needs an owner to confirm it.</p>
+      </aside>
+    </section>
+
+    <section class="scanner" id="scanner" aria-labelledby="scanner-title">
+      <div class="scanner-head">
+        <div>
+          <p class="eyebrow light"><span class="eyebrow-dot" aria-hidden="true"></span> Interactive demo</p>
+          <h2 id="scanner-title">Put the code under the light.</h2>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">◉</span> Files stay in this browser tab. Nothing is uploaded.</p>
+      </div>
+
+      <div class="input-grid">
+        <div class="drop-panel" id="drop-panel">
+          <div class="drop-icon" aria-hidden="true">⌁</div>
+          <h3>Choose a repository</h3>
+          <p class="drop-copy">We inspect source files and dependency manifests. <code>node_modules</code>, <code>.git</code>, and build output are skipped.</p>
+          <div class="scan-actions">
+            <button class="btn btn-light" id="choose-folder" type="button">Choose folder</button>
+            <button class="btn btn-outline-light" id="choose-files" type="button">Choose files</button>
+            <input id="folder-input" aria-label="Choose folder to scan" type="file" webkitdirectory multiple hidden>
+            <input id="file-input" aria-label="Choose files to scan" type="file" multiple hidden>
+          </div>
+          <button class="btn btn-ghost" id="sample-button" type="button">Or scan the controlled sample <span aria-hidden="true">→</span></button>
+          <p class="limit-note">Local demo reads up to 1,000 eligible files, 2 MB each. For larger estates, request a scoped pilot.</p>
+        </div>
+
+        <div class="scan-status" id="scan-status" role="status" aria-live="polite">
+          <p class="mono-label">STATUS</p>
+          <p id="status-title">Waiting for a codebase.</p>
+          <p id="status-detail" class="status-detail">Nothing is uploaded, stored, or sent to an AI service.</p>
+        </div>
+      </div>
+
+      <div id="results" class="results" hidden>
+        <div class="results-topline">
+          <h3 id="results-title">Scan results</h3>
+          <p class="mono-label" id="results-meta"></p>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-card metric-total"><span class="metric-kicker">Findings</span><strong id="metric-total">0</strong></div>
+          <div class="metric-card"><span class="metric-kicker">High</span><strong id="metric-high">0</strong></div>
+          <div class="metric-card"><span class="metric-kicker">Medium</span><strong id="metric-medium">0</strong></div>
+          <div class="metric-card"><span class="metric-kicker">Exposure signal</span><strong id="metric-score">0</strong><span class="metric-denom">/100</span></div>
+        </div>
+        <div class="results-body">
+          <div>
+            <h4>Evidence</h4>
+            <div class="table-wrap">
+              <table class="findings-table">
+                <thead><tr><th scope="col">Severity</th><th scope="col">Finding</th><th scope="col">Location</th><th scope="col">Observed</th></tr></thead>
+                <tbody id="findings-body"></tbody>
+              </table>
+            </div>
+            <div id="libraries-wrap" class="libraries-wrap" hidden>
+              <h4>Relevant dependencies</h4>
+              <ul id="libraries-list"></ul>
+            </div>
+          </div>
+          <aside class="download-panel">
+            <h4>Take the evidence with you</h4>
+            <p>Download this scan, or read the scope notes before sharing it.</p>
+            <button class="btn btn-light btn-block" id="download-html" type="button">Download HTML brief</button>
+            <button class="btn btn-outline-light btn-block" id="download-md" type="button">Download Markdown</button>
+            <button class="btn btn-outline-light btn-block" id="download-json" type="button">Download JSON</button>
+            <p class="download-note">These files may contain source excerpts. Do not post public samples without reviewing them.</p>
+          </aside>
+        </div>
+        <div class="result-cta" id="result-cta">
+          <div>
+            <p class="eyebrow light">This was the free check.</p>
+            <h3>Want a brief with decisions attached?</h3>
+          </div>
+          <a class="btn btn-primary" href="mailto:ani1234guptaani@gmail.com?subject=PQC%20Readiness%20Brief%20pilot&body=Hi%2C%20I%27d%20like%20to%20discuss%20a%20PQC%20Readiness%20Brief%20for%20one%20codebase.">Discuss a pilot <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <noscript><p class="noscript">The interactive scanner needs JavaScript. You can still read the sample brief and request a pilot via email.</p></noscript>
+    </section>
+
+    <section class="deliverable" id="deliverable" aria-labelledby="deliverable-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> The deliverable</p>
+        <h2 id="deliverable-title">A short brief.<br>Line-level evidence.</h2>
+      </div>
+      <div class="deliverable-grid">
+        <article class="deliverable-item">
+          <span class="item-number">01</span>
+          <h3>Inventory</h3>
+          <p>A source and manifest scan for RSA, ECC, Diffie-Hellman, legacy hashes, and old TLS indicators.</p>
+        </article>
+        <article class="deliverable-item">
+          <span class="item-number">02</span>
+          <h3>Evidence</h3>
+          <p>Each candidate finding includes a file, line reference, the observed code, and a migration note.</p>
+        </article>
+        <article class="deliverable-item">
+          <span class="item-number">03</span>
+          <h3>Priorities</h3>
+          <p>A concise executive summary and a first-pass sequence for the team to review and turn into work.</p>
+        </article>
+        <article class="deliverable-item">
+          <span class="item-number">04</span>
+          <h3>Review call</h3>
+          <p>Thirty minutes to walk through the findings, assumptions, and next questions—not a sales demo.</p>
+        </article>
+      </div>
+      <div class="boundary-strip">
+        <strong>Boundary:</strong> This is an automated inventory aid, not a penetration test, a complete cryptographic asset inventory, or a compliance certification. Findings need human validation.
+      </div>
+    </section>
+
+    <section class="pilot" id="pilot" aria-labelledby="pilot-title">
+      <div class="pilot-copy">
+        <p class="eyebrow light"><span class="eyebrow-dot" aria-hidden="true"></span> Founding pilot</p>
+        <h2 id="pilot-title">One repository.<br>A clear place to start.</h2>
+        <p>Built for engineering leads preparing a post-quantum migration who need an evidence-backed first inventory—not another dashboard.</p>
+        <div class="pilot-notes">
+          <p><span>Scope</span> One codebase; source and dependency manifests.</p>
+          <p><span>Inputs</span> Repository access or a sanitized archive + the threat-model context you want considered.</p>
+          <p><span>Turnaround</span> Timing confirmed after I review the repository size and scope.</p>
+        </div>
+      </div>
+      <aside class="price-card" aria-label="Pilot pricing">
+        <p class="price-label">PQC READINESS BRIEF</p>
+        <div class="price"><span class="currency">$</span>1,500<span class="price-unit"> / one repo</span></div>
+        <p class="price-sub">Fixed-scope founding pilot. Price and scope confirmed in writing before work begins.</p>
+        <a class="btn btn-primary btn-block" href="mailto:ani1234guptaani@gmail.com?subject=PQC%20Readiness%20Brief%20pilot&body=Hi%2C%20I%27d%20like%20to%20discuss%20a%20PQC%20Readiness%20Brief%20for%20one%20codebase.">Request a pilot <span aria-hidden="true">↗</span></a>
+        <p class="payment-note">Payment collection is not enabled on this site yet. We confirm fit and scope first; no card details are collected here.</p>
+        <a class="sample-link" href="sample-report.html">Read the sample brief <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    <section class="questions" aria-labelledby="questions-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Before you send a repository</p>
+        <h2 id="questions-title">What it won’t tell you</h2>
+      </div>
+      <dl class="qa-list">
+        <div><dt>“Is this a compliance certificate?”</dt><dd>No. It is an evidence-backed readiness brief. It does not certify NIST, CNSA, FIPS, or any other framework.</dd></div>
+        <div><dt>“Did you find every crypto asset?”</dt><dd>No. The local demo reads source and dependency manifests. It does not cover runtime traffic, certificates, binaries, cloud key stores, or hardware modules unless separately scoped.</dd></div>
+        <div><dt>“Is a match proof of a vulnerability?”</dt><dd>No. A match is a review candidate. The owning team confirms whether the usage is live, reachable, and relevant to the threat model.</dd></div>
+        <div><dt>“Do I have to upload my code to this website?”</dt><dd>No. The scan runs locally in your browser tab. The current demo makes no network request to scan files. Review the source before using it on sensitive material.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="brand-mark" aria-hidden="true">Q/</span> <strong>PQC BRIEF</strong></div>
+    <p>An independent inventory aid for post-quantum readiness. No analytics. No repository uploads.</p>
+    <a href="mailto:ani1234guptaani@gmail.com">ani1234guptaani@gmail.com</a>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
